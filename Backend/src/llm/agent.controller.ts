@@ -15,12 +15,13 @@ export class AgentController {
   @ApiBadRequestResponse({ description: 'Invalid body, or last message is not from the user' })
   @ApiServiceUnavailableResponse({ description: 'LLM rate limited, busy or timed out' })
   @Post()
-  run(@Body() dto: ChatRequestDto, @Headers('x-user-id') userId?: string): Promise<AgentResult> {
-    if (dto.messages[dto.messages.length - 1].role !== 'user') {
+  run(@Body() body: ChatRequestDto, @Headers('x-user-id') userId?: string): Promise<AgentResult> {
+    if (!body.messages.length || body.messages[body.messages.length - 1]?.role !== 'user') {
       throw new BadRequestException('Last message must have role "user"');
     }
     // TODO(auth): take the user from a verified session/JWT, not a header.
     const ctx = { userId: userId?.trim() || 'demo' };
-    return this.agent.run(dto.messages, ctx, { model: dto.model, temperature: dto.temperature, system: dto.system });
+    console.log(ctx);
+    return this.agent.run(body.messages, ctx, { model: body.model, temperature: body.temperature, system: body.system });
   }
 }

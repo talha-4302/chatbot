@@ -72,7 +72,8 @@ export class AgentService {
           model: this.google(model),
           system,
           messages,
-          tools: TOOL_SPECS, // toolChoice omitted → 'auto': text OR tool calls
+          tools: TOOL_SPECS,
+          toolChoice: 'auto', // every step: the model decides between text and tool calls
           maxOutputTokens: this.maxTokens,
           temperature: opts.temperature,
           abortSignal,
@@ -85,7 +86,6 @@ export class AgentService {
           `step ${step}: finish=${res.finishReason} in=${usage.inputTokens} out=${usage.outputTokens} ` +
             `calls=[${res.toolCalls.map((c) => c.toolName).join(', ')}]`,
         );
-
         // ---- 2. Keep the model's turn in the history EXACTLY as returned ----
         //      (it can carry provider metadata the model needs on the next call).
         //      responseMessages = [assistant turn] or [assistant turn, tool message]:

@@ -16,7 +16,7 @@ const SCHEMAS = {
   create_task: z.object({
     title: z.string().min(1).describe('Short imperative title'),
     priority: z.enum(['low', 'medium', 'high']),
-    dueDate: z.string().nullable().describe('YYYY-MM-DD. null if the user gave no date. Never invent one.'),
+    dueDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().describe('YYYY-MM-DD. null if the user gave no date. Never invent one.'),
   }),
   complete_task: z.object({
     id: z.number().int().positive().describe('Task id, taken from a search_tasks result'),

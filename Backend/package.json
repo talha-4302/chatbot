@@ -2,11 +2,12 @@
   "name": "ai-eng-course",
   "version": "0.1.0",
   "private": true,
-  "description": "AI engineering course — Module 1: first LLM call from a NestJS backend",
+  "description": "AI engineering course \u2014 Module 1: first LLM call from a NestJS backend",
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "start": "node dist/main.js",
-    "start:dev": "ts-node src/main.ts",
+    "build": "nest build",
+    "start": "nest start",
+    "start:dev": "nest start --watch",
+    "start:prod": "node dist/main.js",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "engines": {
@@ -27,8 +28,10 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@nestjs/cli": "^12.0.15",
+    "@nestjs/schematics": "^12.0.17",
     "@types/node": "^22.20.5",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9.3"
+    "typescript": "~6.0.2"
   }
 }
